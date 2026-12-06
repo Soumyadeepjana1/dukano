@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 import { NotificationMenu } from "@/components/layout/notification-menu";
 import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { UserMenu } from "@/components/layout/user-menu";
-import { SearchInput } from "@/components/shared/search-input";
+import { CommandBar } from "@/components/layout/command-bar";
 import { getNavItem } from "@/config/navigation";
 
 export type HeaderProps = {
@@ -54,11 +54,8 @@ export function Header({ onOpenMobile, onToggleCollapse }: HeaderProps) {
           </div>
         </div>
 
-        <div className="hidden w-full max-w-xs md:block">
-          <SearchInput
-            placeholder="Search products, customers, invoices..."
-            aria-label="Global search"
-          />
+        <div className="hidden w-full max-w-sm md:block">
+          <CommandBar />
         </div>
 
         <div className="flex items-center gap-0.5">
