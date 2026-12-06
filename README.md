@@ -128,6 +128,93 @@ Recommended: Android Studio (latest stable), an Android device or emulator on AP
 
 ---
 
+## Developer Task Split
+
+The remaining work is split into two parallel tracks. **Dev 1 owns the foundation + Home**, and **Dev 2 owns the remaining feature screens**. Dev 2 consumes the component library that Dev 1 builds, so the shared contract below is agreed before either developer starts.
+
+### Current status
+
+| Area | Owner | State |
+| --- | --- | --- |
+| Data models (`data/HomeModels.kt`) | — | Done |
+| Repository + sample data | — | Done |
+| Theme, colour, type, shape, spacing (`ui/theme/`) | — | Done |
+| `MainActivity`, navigation host | Dev 1 | To do |
+| Reusable component library (`ui/components/`) | Dev 1 | To do |
+| Home Dashboard | Dev 1 | To do |
+| Bottom navigation shell | Dev 1 | To do |
+| Products, Sales/POS, Customers, Inventory, AI, More | Dev 2 | To do |
+
+### Ownership & branches
+
+| | Dev 1 | Dev 2 |
+| --- | --- | --- |
+| Branch | `feat/foundation-home` | `feat/feature-screens` |
+| Primary focus | App shell, design system, Home | All remaining screens |
+| Packages owned | `ui/navigation/`, `ui/components/`, `ui/home/`, `MainActivity.kt` | `ui/products/`, `ui/sales/`, `ui/customers/`, `ui/inventory/`, `ui/ai/`, `ui/more/` |
+| Shared (read-only for Dev 2) | `ui/theme/`, `data/` | `ui/theme/`, `data/` |
+
+### Dev 1 — Foundation, Design System & Home
+
+**Goal:** A running app with the complete reusable component library and a polished, fully working Home Dashboard behind a real bottom-navigation shell.
+
+- [ ] Create `MainActivity.kt` that applies `DukanoTheme` and hosts the app scaffold.
+- [ ] Build `ui/navigation/DukanoDestinations.kt` (Home, Products, Sales, Customers, More) and `DukanoNavHost.kt`.
+- [ ] Build the `DukanoBottomNavigation` shell with a yellow selected indicator, smooth selection animation, persistent state, and correct Android back handling.
+- [ ] Implement every reusable component in `ui/components/`:
+  - [ ] `DukanoTopBar`, `DukanoSectionHeader`, `DukanoSearchBar`
+  - [ ] `DukanoMetricCard`, `DukanoActionTile`, `DukanoBanner`
+  - [ ] `DukanoProductCard`, `DukanoCustomerCard`, `DukanoCategoryChip`
+  - [ ] `DukanoTransactionCard`, `DukanoChartCard`, `DukanoStatusBadge`
+  - [ ] `DukanoFloatingActionButton`, `DukanoEmptyState`, `DukanoLoadingSkeleton`
+- [ ] Build the Home Dashboard using `HomeRepository` + `HomeViewModel`:
+  - [ ] Yellow header, logo/brand, shop name, branch selector, notifications, profile, online status
+  - [ ] Large rounded search bar with voice + filter actions
+  - [ ] Greeting + business summary + date
+  - [ ] Colourful metric cards (sales, profit, expenses, dues, stock value)
+  - [ ] Quick action tiles
+  - [ ] Promotional banner with original vector artwork
+  - [ ] Business insights (best sellers, low stock, upcoming payments, recent transactions, AI alerts)
+- [ ] Apply responsive layout (small/standard/large phones, tablets) and verify light + dark themes.
+- [ ] Add loading skeleton + empty states wired to async repository loading.
+
+**Deliverable:** `./gradlew assembleDebug` succeeds; Home runs with real navigation and no decorative, non-functional buttons.
+
+### Dev 2 — Feature Screens
+
+**Goal:** Deliver all remaining screens using Dev 1's components and the existing data layer, with consistent styling and real interactions.
+
+- [ ] **Products** (`ui/products/`): grid + list toggle, search, category chips, product cards with stock badges, quick edit, add-product FAB.
+- [ ] **Sales / POS** (`ui/sales/`): search/barcode, category selector, product grid, cart panel, quantity controls, discount, tax summary, payment method, large yellow checkout.
+- [ ] **Customers** (`ui/customers/`): search, add customer, cards with outstanding amount, total purchases, last transaction, loyalty points, paid/pending indicators.
+- [ ] **Inventory** (`ui/inventory/`): stock overview cards, category filters, product search, stock movement history, reorder recommendations.
+- [ ] **AI Assistant** (`ui/ai/`): branded header, DUKANO AI identity, chat UI, suggested questions, voice input, insight cards, source/estimate labels.
+- [ ] **More** (`ui/more/`): icon-grid sections for Business, Intelligence, Management, Settings.
+- [ ] Add a `ViewModel` per screen, backed by `HomeRepository` (or new repository interfaces in `data/`) — no hard-coded UI state.
+- [ ] Register each screen in the navigation graph (coordinate route names with Dev 1).
+- [ ] Add relevant sample data in `data/` only for development previews.
+
+**Deliverable:** Every screen is reachable via navigation, renders consistently in light + dark themes, and runs on a physical device.
+
+### Shared contract (agree before coding)
+
+- **Component API first:** Dev 1 publishes component signatures (parameters, tones, callbacks) on day 1 so Dev 2 can build screens against them in parallel.
+- **Navigation routes:** agreed up front in `DukanoDestinations.kt` — Dev 2 adds screen composables but Dev 1 owns the nav graph wiring.
+- **Design tokens only:** both developers use `DukanoSpacing`, `DukanoRadius`, `DukanoTheme.colors`, and `MaterialTheme.typography` — no hard-coded colours or dp values.
+- **Data layer is read-only for UI:** screens read via repository/ViewModel; no direct mutation of sample data files from UI code.
+- **Merge order:** Dev 1 lands foundation + Home first; Dev 2 rebases onto it before opening its PR.
+
+### Definition of done (both tracks)
+
+- [ ] `./gradlew assembleDebug` builds cleanly.
+- [ ] Light and dark themes verified.
+- [ ] Layouts tested on small phone, standard phone, and tablet without horizontal overflow.
+- [ ] Navigation and Android back behaviour correct.
+- [ ] No placeholder/decorative buttons; every control is wired or intentionally disabled.
+- [ ] Offline-first behaviour preserved.
+
+---
+
 ## Project Prompt
 
 The following is the full specification that drives the DUKANO redesign.
