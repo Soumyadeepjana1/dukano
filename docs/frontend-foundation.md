@@ -62,20 +62,20 @@ All routes render inside the shared application shell.
 | Route | Status |
 | --- | --- |
 | `/` | Redirects to `/dashboard` |
-| `/dashboard` | Built with mock data |
-| `/products` | Placeholder |
-| `/sales` | Placeholder |
-| `/inventory` | Placeholder |
-| `/customers` | Placeholder |
-| `/purchases` | Placeholder |
-| `/suppliers` | Placeholder |
-| `/expenses` | Placeholder |
-| `/invoices` | Placeholder |
-| `/ledger` | Placeholder |
-| `/analytics` | Placeholder |
-| `/ai` | Placeholder |
-| `/staff` | Placeholder |
-| `/settings` | Placeholder |
+| `/dashboard` | Built — metrics, charts, transactions, low stock |
+| `/products` | Built — search, category filters, grid/list, add/edit/delete |
+| `/sales` | Built — POS terminal with cart, discount, tax, checkout |
+| `/inventory` | Built — stock overview, movements, reorder suggestions |
+| `/customers` | Built — profiles, dues, collection, add customer |
+| `/purchases` | Built — purchase orders and stats |
+| `/suppliers` | Built — supplier cards and balances |
+| `/expenses` | Built — expense list and category breakdown |
+| `/invoices` | Built — invoice list, filters and status |
+| `/ledger` | Built — customer and supplier ledgers |
+| `/analytics` | Built — sales/profit trend, top products, category split |
+| `/ai` | Built — interactive chat UI with suggested questions |
+| `/staff` | Built — team cards and role permissions |
+| `/settings` | Built — business, preferences, notifications, security |
 
 ## Layout Components (`components/layout`)
 
@@ -242,6 +242,26 @@ Used by placeholder routes. Props: `title`, `description`, `icon`, `features`, `
 `CardFooter`), `Badge` (with `statusVariant` helper), `Input`, `Label`, `Skeleton`,
 `Table` family, `Dialog` family, `DropdownMenu` family, `Switch`, `Avatar` family,
 `Separator`, `Tooltip` family.
+
+## Module Screens (`components/modules`)
+
+The full frontend is implemented with Blinkit-style UI. Interactive module
+components:
+
+| Component | Route | Notes |
+| --- | --- | --- |
+| `ProductsCatalog` | `/products` | Search, category chips, grid/list toggle, add/edit/delete dialogs |
+| `PosTerminal` | `/sales` | Product grid, cart, quantity, discount, tax, payment, receipt |
+| `CustomersView` | `/customers` | Search, filters, add customer, collect payment |
+| `InventoryView` | `/inventory` | Tabs for overview, movements and reorder |
+| `InvoicesView` | `/invoices` | Status filters and search |
+| `AnalyticsView` | `/analytics` | Recharts sales/profit and top-product charts |
+| `AiChat` | `/ai` | Rule-based chat demo with suggested questions |
+| `SettingsView` | `/settings` | Tabbed forms and switches |
+
+Static server-rendered modules: `/purchases`, `/suppliers`, `/expenses`,
+`/ledger`, `/staff`. All data is mock data in `src/lib/data.ts` and is clearly
+labelled as sample data.
 
 ## Design Tokens
 

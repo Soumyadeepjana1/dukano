@@ -527,3 +527,196 @@ export const categorySplit = [
   { name: "Beverages", value: 14, color: "#168A55" },
   { name: "Others", value: 12, color: "#7C6BFF" },
 ];
+
+export type PurchaseOrder = {
+  id: string;
+  number: string;
+  supplier: string;
+  items: number;
+  amount: number;
+  date: string;
+  status: "Received" | "Pending" | "Partial";
+};
+
+export const purchaseOrders: PurchaseOrder[] = [
+  {
+    id: "po1",
+    number: "PO-3041",
+    supplier: "Balaji Distributors",
+    items: 18,
+    amount: 24600,
+    date: "06 Dec 2026",
+    status: "Received",
+  },
+  {
+    id: "po2",
+    number: "PO-3040",
+    supplier: "Shree Dairy Supply",
+    items: 6,
+    amount: 8400,
+    date: "06 Dec 2026",
+    status: "Received",
+  },
+  {
+    id: "po3",
+    number: "PO-3039",
+    supplier: "Metro FMCG Traders",
+    items: 24,
+    amount: 31200,
+    date: "05 Dec 2026",
+    status: "Partial",
+  },
+  {
+    id: "po4",
+    number: "PO-3038",
+    supplier: "Om Electronics Hub",
+    items: 9,
+    amount: 18700,
+    date: "03 Dec 2026",
+    status: "Pending",
+  },
+  {
+    id: "po5",
+    number: "PO-3037",
+    supplier: "Balaji Distributors",
+    items: 12,
+    amount: 15900,
+    date: "01 Dec 2026",
+    status: "Received",
+  },
+];
+
+export type StockMovement = {
+  id: string;
+  product: string;
+  type: "In" | "Out" | "Adjustment";
+  qty: number;
+  note: string;
+  date: string;
+};
+
+export const stockMovements: StockMovement[] = [
+  {
+    id: "sm1",
+    product: "Amul Taaza Toned Milk 1L",
+    type: "In",
+    qty: 60,
+    note: "Purchase PO-3040",
+    date: "Today, 8:10 AM",
+  },
+  {
+    id: "sm2",
+    product: "Maggi 2-Minute Noodles 70g",
+    type: "Out",
+    qty: 24,
+    note: "Counter sales",
+    date: "Today, 12:40 PM",
+  },
+  {
+    id: "sm3",
+    product: "Surf Excel Easy Wash 1kg",
+    type: "Adjustment",
+    qty: -2,
+    note: "Damaged stock",
+    date: "Yesterday, 6:30 PM",
+  },
+  {
+    id: "sm4",
+    product: "Coca-Cola 750ml",
+    type: "In",
+    qty: 48,
+    note: "Purchase PO-3041",
+    date: "Yesterday, 9:15 AM",
+  },
+  {
+    id: "sm5",
+    product: "Parle-G Biscuits 250g",
+    type: "Out",
+    qty: 36,
+    note: "Counter sales",
+    date: "2 days ago",
+  },
+];
+
+export type LedgerEntry = {
+  id: string;
+  party: string;
+  type: "Customer" | "Supplier";
+  debit: number;
+  credit: number;
+  balance: number;
+  date: string;
+};
+
+export const ledgerEntries: LedgerEntry[] = [
+  {
+    id: "le1",
+    party: "Rahul Sharma",
+    type: "Customer",
+    debit: 1240,
+    credit: 0,
+    balance: 1240,
+    date: "06 Dec 2026",
+  },
+  {
+    id: "le2",
+    party: "Amit Patel",
+    type: "Customer",
+    debit: 3200,
+    credit: 500,
+    balance: 2700,
+    date: "05 Dec 2026",
+  },
+  {
+    id: "le3",
+    party: "Balaji Distributors",
+    type: "Supplier",
+    debit: 0,
+    credit: 12400,
+    balance: 12400,
+    date: "04 Dec 2026",
+  },
+  {
+    id: "le4",
+    party: "Priya Verma",
+    type: "Customer",
+    debit: 340,
+    credit: 340,
+    balance: 0,
+    date: "04 Dec 2026",
+  },
+  {
+    id: "le5",
+    party: "Metro FMCG Traders",
+    type: "Supplier",
+    debit: 0,
+    credit: 8600,
+    balance: 8600,
+    date: "02 Dec 2026",
+  },
+];
+
+export const monthlySales = [
+  { month: "Jul", sales: 142000, profit: 34000 },
+  { month: "Aug", sales: 168000, profit: 41000 },
+  { month: "Sep", sales: 155000, profit: 38000 },
+  { month: "Oct", sales: 196000, profit: 49000 },
+  { month: "Nov", sales: 221000, profit: 56000 },
+  { month: "Dec", sales: 184400, profit: 46200 },
+];
+
+export const topProducts = [
+  { name: "Amul Milk 1L", units: 412, revenue: 30488 },
+  { name: "Tata Salt 1kg", units: 356, revenue: 9968 },
+  { name: "Coca-Cola 750ml", units: 288, revenue: 11520 },
+  { name: "Maggi Noodles", units: 264, revenue: 3696 },
+  { name: "Fortune Oil 1L", units: 142, revenue: 20590 },
+];
+
+export const expenseBreakdown = [
+  { name: "Rent", value: 25000, color: "#F9C80E" },
+  { name: "Salary", value: 14000, color: "#16A6A1" },
+  { name: "Utilities", value: 3480, color: "#F2994A" },
+  { name: "Transport", value: 2200, color: "#168A55" },
+  { name: "Supplies", value: 1650, color: "#7C6BFF" },
+];
