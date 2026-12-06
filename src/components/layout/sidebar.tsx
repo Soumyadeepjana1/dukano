@@ -25,9 +25,11 @@ interface SidebarProps {
   collapsed: boolean;
   onToggle: () => void;
   onNavigate?: () => void;
+  /** Hide the collapse control (e.g. in the mobile drawer, where width is fixed). */
+  showCollapse?: boolean;
 }
 
-export function Sidebar({ collapsed, onToggle, onNavigate }: SidebarProps) {
+export function Sidebar({ collapsed, onToggle, onNavigate, showCollapse = true }: SidebarProps) {
   const pathname = usePathname();
 
   const handleNavigate = () => {
@@ -132,7 +134,10 @@ export function Sidebar({ collapsed, onToggle, onNavigate }: SidebarProps) {
           variant="ghost"
           size="sm"
           onClick={onToggle}
-          className="justify-start gap-3 px-3 text-muted-foreground"
+          className={cn(
+            "justify-start gap-3 px-3 text-muted-foreground",
+            !showCollapse && "hidden"
+          )}
           title={collapsed ? "Expand sidebar" : "Collapse sidebar"}
         >
           {collapsed ? (

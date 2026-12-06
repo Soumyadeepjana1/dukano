@@ -42,6 +42,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             collapsed={false}
             onToggle={() => setCollapsed((value) => !value)}
             onNavigate={() => setMobileOpen(false)}
+            showCollapse={false}
           />
         </SheetContent>
       </Sheet>
